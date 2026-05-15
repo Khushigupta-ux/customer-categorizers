@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Customer Personality Segmentation
 
@@ -165,3 +166,6 @@ From these above models after hyperparameter optimization we selected these two 
 - This Project can be used in real-life by Users.
 
 
+=======
+# customer-categorizers
+>>>>>>> 42089546ef8a279a4da71eaeeb054d9cd779f7ba
