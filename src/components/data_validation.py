@@ -2,13 +2,12 @@ import json
 import sys
 from typing import Tuple, Union
 import pandas as pd
-from evidently.model_profile import Profile
-from evidently.model_profile.sections import DataDriftProfileSection
+from evidently.report import Report
+from evidently.metric_preset import DataDriftPreset
 from pandas import DataFrame
 
 from src.entity.artifact_entity import DataIngestionArtifact, DataValidationArtifact
 from src.entity.config_entity import DataValidationConfig
-
 from src.exception import CustomerException
 from src.logger import logging
 from src.utils.main_utils import MainUtils, write_yaml_file
@@ -97,25 +96,26 @@ class DataValidation:
         Revisions   :   moved setup to cloud
         """
         try:
-            data_drift_profile = Profile(sections=[DataDriftProfileSection()])
+            data_drift_profile = Report(metrics=[DataDriftPreset()])
 
-            data_drift_profile.calculate(reference_df, current_df)
+            data_drift_profile.run(reference_data=reference_df,current_data=current_df)
 
-            report = data_drift_profile.json()
+            report = data_drift_profile.as_dict()
 
-            json_report = json.loads(report)
+            json_report = report
             write_yaml_file(file_path=self.data_validation_config.drift_report_file_path, content=json_report)
-
-
-            n_features = json_report["data_drift"]["data"]["metrics"]["n_features"]
-
-            n_drifted_features = json_report["data_drift"]["data"]["metrics"]["n_drifted_features"]
             
-            logging.info(f"{n_drifted_features}/{n_features} drift detected.")
 
-            drift_status = json_report["data_drift"]["data"]["metrics"]["dataset_drift"]
-
+            drift_result = json_report["metrics"][0]["result"]
+            n_features = drift_result["number_of_columns"]
+            n_drifted_features = drift_result["number_of_drifted_columns"]
+            logging.info(
+    f"{n_drifted_features}/{n_features} drift detected."
+)
+            drift_status = drift_result["dataset_drift"]
             return drift_status
+
+
         
         except Exception as e:
             raise CustomerException(e, sys) from e

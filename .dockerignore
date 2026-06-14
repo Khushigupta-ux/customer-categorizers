@@ -7,3 +7,8 @@ notebooks/
 scripts/
 venv/
 README.md
+.env
+new_env/
+__pycache__/
+*.pyc
+src/artifact/

@@ -2,7 +2,7 @@ import pandas as pd
 from pymongo import MongoClient
 
 # MongoDB Connection URL
-client = MongoClient("mongodb+srv://khushigupt0817_db_user:Khushi1234@myfirstcluster.rnsvegv.mongodb.net/?appName=MyFirstCluster")
+client = MongoClient("mongodb+srv://khushigupt0817_db_user:Khushi12345@myfirstcluster.rnsvegv.mongodb.net/?appName=MyFirstCluster")
 
 # Database
 db = client["ineuron"]

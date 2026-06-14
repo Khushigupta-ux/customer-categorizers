@@ -25,11 +25,11 @@ class DataTransformation:
     def __init__(self,
                  data_ingestion_artifact:DataIngestionArtifact,
                  data_validation_artifact: DataValidationArtifact,
-                 data_tranasformation_config: DataTransformationConfig):
+                 data_transformation_config: DataTransformationConfig):
        
         self.data_ingestion_artifact = data_ingestion_artifact
         self.data_validation_artifact = data_validation_artifact
-        self.data_transformation_config = data_tranasformation_config
+        self.data_transformation_config = data_transformation_config
         self.data_ingestion = DataIngestion()
 
         self.imputer_config = SimpleImputerConfig()
